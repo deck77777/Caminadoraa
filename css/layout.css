@@ -1,0 +1,40 @@
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row.between{justify-content:space-between}.row.end{justify-content:flex-end}.row.center{justify-content:center}
+.grid{display:grid;gap:.9rem;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}.grid.three{--cols:3}.grid.four{--cols:4}
+.shell main{padding:1.2rem 1rem 6.5rem;max-width:1180px;margin:0 auto}
+.page{display:flex;flex-direction:column;gap:1.1rem;animation:rise .35s}.page div>.grid{margin-block:.6rem}
+.feed{display:flex;flex-direction:column;gap:1rem;max-width:640px;width:100%;margin-inline:auto}
+.hero{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+.top{position:sticky;top:0;z-index:500;display:flex;align-items:center;gap:.2rem;padding:.6rem .8rem;background:var(--surface);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.side{display:none}
+.bottom{position:fixed;left:.6rem;right:.6rem;bottom:.6rem;z-index:500;display:flex;justify-content:space-around;background:var(--surface);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;padding:.45rem;box-shadow:var(--shadow)}
+.bottom a{display:flex;flex-direction:column;align-items:center;font-size:.68rem;color:var(--muted);padding:.3rem .5rem;border-radius:14px;transition:.25s}.bottom svg{width:1.35rem;height:1.35rem}.bottom a.on{color:#fff;background:var(--blue)}
+.center-screen{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:1rem;text-align:center;padding:1rem}
+/* Acceso */
+.auth{background:#07152B}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:1.2rem;position:relative;overflow:hidden}
+.auth-wrap::before{content:"";position:absolute;inset:-50% -20% -20%;background:repeating-linear-gradient(115deg,transparent 0 78px,rgba(67,165,255,.09) 78px 80px);animation:drift 14s linear infinite}
+.auth-wrap::after{content:"";position:absolute;width:70vmax;aspect-ratio:1;right:-30vmax;bottom:-40vmax;border-radius:50%;border:4vmax double rgba(20,123,255,.28)}
+.auth-card{position:relative;z-index:1;width:min(430px,100%);background:var(--surface);backdrop-filter:blur(22px);border:1px solid var(--line);border-radius:28px;padding:2rem;display:flex;flex-direction:column;gap:1rem;box-shadow:var(--shadow);animation:rise .6s}
+.auth-brand{text-align:center}.slogan{font-size:.68rem;letter-spacing:.16em;color:var(--sky)}
+@keyframes drift{to{transform:translateX(184px)}}
+.mobile-only{display:inline-grid}
+@media (max-width:760px){.grid.four{--cols:2}.grid.two{--cols:1}.big.grid{--cols:2}.grid.three{--cols:2}.media,.shell .grid.three>.card{grid-column:span 2}.top .brand strong{font-size:1rem}.top .brand .logo{max-width:4rem}}
+@media (min-width:960px){
+  .shell #app{display:grid;grid-template-columns:240px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
+  .side{display:flex;flex-direction:column;gap:.3rem;grid-row:1/3;position:sticky;top:0;height:100vh;padding:1.4rem 1rem;background:var(--surface);border-right:1px solid var(--line)}
+  .side .brand{margin-bottom:1.4rem}.side a{display:flex;gap:.7rem;align-items:center;padding:.7rem .9rem;border-radius:14px;color:var(--muted);transition:.2s}
+  .side a:hover{background:rgba(20,123,255,.14);color:var(--text)}.side a.on{background:var(--blue);color:#fff}
+  .top{grid-column:2;background:transparent;border:0}.top .brand,.mobile-only{display:none}
+  .shell main{grid-column:2;width:100%;padding:.5rem 2rem 3rem}.bottom{display:none}.toasts{bottom:1rem}
+}
+/* Cabeceras, héroe y anillos */
+.page-head h1::after{content:"";display:block;width:3.5rem;height:4px;border-radius:9px;margin-top:.35rem;background:linear-gradient(90deg,var(--blue),var(--green))}
+[data-content]{display:flex;flex-direction:column;gap:1.1rem}
+.hero{padding:1.6rem;border-radius:28px;color:#fff;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.07) 46px 48px),linear-gradient(120deg,#07152B,#147BFF);box-shadow:var(--shadow)}
+.hero .muted,.hero .chip{color:#dbe9ff}.hero .btn.liquid{color:#fff;border-color:#fff}
+.rings{display:flex;justify-content:space-around;flex-wrap:wrap;gap:1rem}
+.ring{width:8rem;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--solid) 78%,transparent 80%),conic-gradient(var(--green),var(--blue) calc(var(--p)*1%),var(--line) 0)}
+.ring b{font:italic 700 1.7rem "Barlow Condensed","Arial Narrow",sans-serif}.ring span{font-size:.72rem;color:var(--muted)}
+.top .brand .logo{height:5rem;max-width:none}
+.side .brand{display:block;margin-bottom:.8rem}.side .brand .logo{display:block;width:100%;height:auto}
+.side{overflow-y:auto}
